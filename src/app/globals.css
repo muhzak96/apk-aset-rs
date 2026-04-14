@@ -1,1 +1,105 @@
 @import "tailwindcss";
+
+:root {
+  --green-50: #f0fdf4;
+  --green-100: #dcfce7;
+  --green-200: #bbf7d0;
+  --green-300: #86efac;
+  --green-400: #4ade80;
+  --green-500: #22c55e;
+  --green-600: #16a34a;
+  --green-700: #15803d;
+  --green-800: #166534;
+  --green-primary: #2d9b6f;
+  --green-soft: #e8f5ee;
+  --green-light: #a7d9bb;
+  --mint: #d4f0e4;
+  --sage: #8fbc9b;
+  --teal-soft: #e0f2f1;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html, body {
+  max-width: 430px;
+  margin: 0 auto;
+  background-color: #f0fdf4;
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Mobile app scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: #f0fdf4;
+}
+::-webkit-scrollbar-thumb {
+  background: #86efac;
+  border-radius: 2px;
+}
+
+/* Smooth transitions */
+* {
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+/* Bottom nav safe area */
+.pb-safe {
+  padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px));
+}
+
+/* Card hover effect */
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.card-hover:active {
+  transform: scale(0.98);
+}
+
+/* Gradient backgrounds */
+.bg-hospital-gradient {
+  background: linear-gradient(135deg, #2d9b6f 0%, #1a7a52 50%, #145e3f 100%);
+}
+
+.bg-soft-gradient {
+  background: linear-gradient(180deg, #e8f5ee 0%, #f0fdf4 100%);
+}
+
+/* Status badges */
+.badge-pending { background: #fef3c7; color: #92400e; }
+.badge-approved { background: #d1fae5; color: #065f46; }
+.badge-rejected { background: #fee2e2; color: #991b1b; }
+.badge-process { background: #dbeafe; color: #1e40af; }
+
+/* Input focus ring */
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: #2d9b6f !important;
+  box-shadow: 0 0 0 3px rgba(45, 155, 111, 0.15);
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse-green {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(45, 155, 111, 0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(45, 155, 111, 0); }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.3s ease forwards;
+}
+
+.pulse-green {
+  animation: pulse-green 2s infinite;
+}
